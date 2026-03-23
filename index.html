@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>노벨쳇 마케팅 플랜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif; background: #0d0f14; color: #e8e8e8; min-height: 100vh; padding: 48px 48px 64px; }
+
+    .slide-title { display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px; }
+    .slide-title h1 { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .slide-title span { font-size: 14px; color: #555; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
+    .accent-line { width: 40px; height: 3px; background: linear-gradient(90deg, #6c63ff, #48bfe3); border-radius: 2px; margin-bottom: 5px; }
+
+    .summary-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+    .summary-chip { background: #161a23; border: 0.5px solid #2a2f3d; border-radius: 12px; padding: 16px 20px; }
+    .chip-label { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+    .chip-value { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -0.02em; margin-top: 3px; }
+    .chip-sub { font-size: 13px; color: #888; margin-top: 3px; }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+    .card { background: #161a23; border: 0.5px solid #2a2f3d; border-radius: 16px; overflow: hidden; }
+
+    .card-head { padding: 18px 22px 14px; border-bottom: 0.5px solid #2a2f3d; display: flex; align-items: center; gap: 12px; }
+    .card-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+    .ic-perf { background: #1a1a3e; color: #9a93ff; }
+    .ic-inner { background: #0e2a1a; color: #4cdf9f; }
+    .ic-sns { background: #0e1f30; color: #5bc3f5; }
+    .card-head-title { font-size: 17px; font-weight: 700; color: #fff; }
+    .card-head-sub { font-size: 13px; color: #666; margin-top: 2px; }
+
+    .row-item { padding: 18px 22px; border-bottom: 0.5px solid #1e2330; }
+    .row-item:last-child { border-bottom: none; }
+
+    .row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .date-label { font-size: 12px; color: #888; }
+
+    .tag { font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; letter-spacing: 0.03em; white-space: nowrap; }
+    .tag-purple { background: #1e1a3e; color: #c4beff; border: 0.5px solid #3a3270; }
+    .tag-pink   { background: #2e1a2e; color: #f0a8de; border: 0.5px solid #5a3060; }
+    .tag-amber  { background: #2e2010; color: #f7c97a; border: 0.5px solid #5a3c10; }
+    .tag-teal   { background: #0e2820; color: #5ee8b0; border: 0.5px solid #1a4a35; }
+    .tag-blue   { background: #0e1f30; color: #7dd4f8; border: 0.5px solid #1a3a5a; }
+
+    .budget-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .budget-chip { display: flex; align-items: center; gap: 7px; background: #0d0f14; border: 0.5px solid #2a2f3d; border-radius: 7px; padding: 6px 12px; }
+    .budget-key { font-size: 12px; color: #888; }
+    .budget-val { font-size: 13px; font-weight: 700; color: #a89dff; }
+
+    .works-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .works-item { font-size: 13px; color: #ccc; padding-left: 14px; position: relative; line-height: 1.5; }
+    .works-item::before { content: '·'; position: absolute; left: 2px; color: #555; }
+
+    .landing-row { display: flex; align-items: center; gap: 10px; background: #0f2d1e; border: 1.5px solid #2a7a50; border-radius: 8px; padding: 9px 14px; margin-bottom: 8px; }
+    .landing-label { font-size: 12px; color: #5ee8b0; font-weight: 700; white-space: nowrap; }
+    .landing-arrow { font-size: 14px; color: #2a7a50; font-weight: 700; }
+    .landing-dest { font-size: 14px; font-weight: 800; color: #7fffc0; }
+
+    .condition-block { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+    .condition-row { display: flex; gap: 10px; align-items: flex-start; border-radius: 8px; padding: 10px 12px; border: 1px solid; }
+    .condition-row.green { background: #0c2218; border-color: #2a7a50; }
+    .condition-row.amber { background: #221808; border-color: #7a5020; }
+    .cond-icon { font-size: 15px; margin-top: 1px; flex-shrink: 0; }
+    .cond-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .cond-sub { font-size: 12px; color: #aaa; line-height: 1.6; }
+    .cond-sub strong { font-weight: 700; color: #5ee8b0; }
+
+    .flow-steps { display: flex; flex-direction: column; gap: 4px; }
+    .flow-step { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+    .flow-num { width: 18px; height: 18px; border-radius: 50%; background: #1a3a28; border: 1px solid #2a7a50; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #5ee8b0; flex-shrink: 0; }
+    .flow-text { color: #ccc; }
+    .flow-text strong { color: #5ee8b0; font-weight: 700; }
+    .flow-arrow-down { margin-left: 8px; font-size: 10px; color: #2a7a50; }
+
+    .kpi-bar { display: flex; align-items: center; gap: 8px; background: #0d0f14; border: 0.5px solid #2a2f3d; border-radius: 7px; padding: 6px 12px; margin-bottom: 12px; }
+    .kpi-key { font-size: 12px; color: #888; }
+    .kpi-val { font-size: 13px; font-weight: 700; color: #f7c97a; }
+
+    .phase-block { display: flex; flex-direction: column; gap: 12px; }
+    .phase-row { display: flex; gap: 12px; align-items: flex-start; }
+    .phase-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+    .dot-open { background: #4cdf9f; }
+    .dot-after { background: #9a93ff; }
+    .dot-amber { background: #f7c97a; }
+    .dot-pink { background: #f0a8de; }
+    .phase-label { font-size: 12px; font-weight: 700; color: #888; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 3px; }
+    .phase-text { font-size: 14px; color: #e0e0e0; line-height: 1.6; }
+
+    .landing-inline { display: inline-flex; align-items: center; gap: 7px; background: #0f2d1e; border: 1.5px solid #2a7a50; border-radius: 7px; padding: 6px 12px; margin-top: 5px; }
+    .landing-inline .ll { font-size: 12px; color: #5ee8b0; font-weight: 700; }
+    .landing-inline .la { font-size: 13px; color: #2a7a50; }
+    .landing-inline .ld { font-size: 13px; font-weight: 800; color: #7fffc0; }
+
+    .channel-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .ch-chip { font-size: 12px; color: #7dd4f8; background: #0e1f30; border: 0.5px solid #1a3a5a; border-radius: 20px; padding: 4px 12px; font-weight: 600; }
+
+    .highlight-num { font-weight: 800; font-size: 16px; }
+    .num-green { color: #5ee8b0; }
+    .num-purple { color: #c4beff; }
+
+    .push-box { background: #111520; border: 1px solid #2a2f3d; border-radius: 10px; padding: 12px 14px; margin-top: 6px; }
+    .push-key { font-size: 11px; color: #666; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+    .push-title-val { font-size: 15px; font-weight: 700; color: #f7c97a; }
+    .push-body-val { font-size: 13px; color: #ddd; margin-top: 8px; line-height: 1.6; }
+
+    .event-box { background: #111520; border: 1px solid #2a2f3d; border-radius: 10px; padding: 14px 16px; margin-top: 8px; font-size: 13px; color: #ccc; line-height: 1.9; }
+    .event-cta { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: #5ee8b0; border: 1.5px solid #2a7a50; background: #0f2d1e; border-radius: 7px; padding: 6px 14px; }
+
+    .char-notice { font-size: 13px; font-weight: 600; color: #a89dff; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="slide-title">
+    <div>
+      <div class="accent-line"></div>
+      <h1>노벨쳇 마케팅 플랜</h1>
+    </div>
+    <span>오픈 기준 2025. 03. 25</span>
+  </div>
+
+  <div class="summary-bar">
+    <div class="summary-chip">
+      <div class="chip-label">총 일예산</div>
+      <div class="chip-value">20만원</div>
+      <div class="chip-sub">FB 10 · GDN 5 · 성인 5</div>
+    </div>
+    <div class="summary-chip">
+      <div class="chip-label">KPI</div>
+      <div class="chip-value">코인</div>
+      <div class="chip-sub">전 매체 공통</div>
+    </div>
+    <div class="summary-chip">
+      <div class="chip-label">운영 채널</div>
+      <div class="chip-value">9개</div>
+      <div class="chip-sub">광고 2 · 내부 3 · SNS 5</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- 퍼포먼스 -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon ic-perf">◈</div>
+        <div>
+          <div class="card-head-title">퍼포먼스 광고</div>
+          <div class="card-head-sub">페이스북 · GDN · DV360 · 큐노</div>
+        </div>
+      </div>
+      <div class="row-item">
+        <div class="row-top"><span class="tag tag-purple">전연령</span><span class="date-label">시작 3/25</span></div>
+        <div class="kpi-bar"><span class="kpi-key">KPI</span><span class="kpi-val">코인</span></div>
+        <div class="budget-row">
+          <div class="budget-chip"><span class="budget-key">페이스북</span><span class="budget-val">일 10만원</span></div>
+          <div class="budget-chip"><span class="budget-key">GDN</span><span class="budget-val">일 5만원</span></div>
+        </div>
+        <div class="works-list">
+          <div class="works-item">괴담에 휘말렸다</div>
+          <div class="works-item">아카데미 사기 운을 얻었다</div>
+          <div class="works-item">잘 키운 아이를 셋이 고백 공격을 한다</div>
+        </div>
+        <div class="char-notice">캐릭터 선정 후 해당 캐릭터 광고 진행</div>
+        <div class="landing-row"><span class="landing-label">랜딩</span><span class="landing-arrow">→</span><span class="landing-dest">캐릭터 대화창</span></div>
+        <div class="condition-block">
+          <div class="condition-row green">
+            <div class="cond-icon">🟢</div>
+            <div>
+              <div class="cond-title">노벨피아 비가입자 유입 플로우</div>
+              <div class="flow-steps">
+                <div class="flow-step"><div class="flow-num">1</div><div class="flow-text">캐릭터 대화창으로 랜딩</div></div>
+                <div class="flow-arrow-down">↓</div>
+                <div class="flow-step"><div class="flow-num">2</div><div class="flow-text">엔터 입력 시 <strong>가입 유도 모달</strong> 노출</div></div>
+                <div class="flow-arrow-down">↓</div>
+                <div class="flow-step"><div class="flow-num">3</div><div class="flow-text"><strong>"가입 시 무료 채팅이 제공됩니다"</strong> 안내</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="condition-row amber">
+            <div class="cond-icon">🟡</div>
+            <div>
+              <div class="cond-title">무료 채팅 소진 후 → 코인 충전 유도 모달</div>
+              <div class="cond-sub">플러스 유도 없이 <strong>코인 충전만 안내</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row-item">
+        <div class="row-top"><span class="tag tag-pink">성인</span><span class="date-label">3월 중 목표</span></div>
+        <div class="kpi-bar"><span class="kpi-key">KPI</span><span class="kpi-val">코인</span></div>
+        <div class="budget-row">
+          <div class="budget-chip"><span class="budget-key">DV360 혹은 큐노</span><span class="budget-val">일 5만원</span></div>
+        </div>
+        <div class="works-list">
+          <div class="works-item">호신술 가르쳐드립니다</div>
+          <div class="works-item">메도당하고 싶은 앱프님</div>
+          <div class="works-item">대학교 야한 여자친들</div>
+        </div>
+        <div class="char-notice">캐릭터 선정 후 해당 캐릭터 광고 진행</div>
+        <div class="landing-row"><span class="landing-label">랜딩</span><span class="landing-arrow">→</span><span class="landing-dest">캐릭터 대화창</span></div>
+        <div class="condition-block">
+          <div class="condition-row green">
+            <div class="cond-icon">🟢</div>
+            <div>
+              <div class="cond-title">노벨피아 비가입자 유입 플로우</div>
+              <div class="flow-steps">
+                <div class="flow-step"><div class="flow-num">1</div><div class="flow-text">캐릭터 대화창으로 랜딩</div></div>
+                <div class="flow-arrow-down">↓</div>
+                <div class="flow-step"><div class="flow-num">2</div><div class="flow-text">엔터 입력 시 <strong>가입 유도 모달</strong> 노출</div></div>
+                <div class="flow-arrow-down">↓</div>
+                <div class="flow-step"><div class="flow-num">3</div><div class="flow-text"><strong>"가입 시 무료 채팅이 제공됩니다"</strong> 안내</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="condition-row amber">
+            <div class="cond-icon">🟡</div>
+            <div>
+              <div class="cond-title">무료 채팅 소진 후 → 코인 충전 유도 모달</div>
+              <div class="cond-sub">플러스 유도 없이 <strong>코인 충전만 안내</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 내부 홍보 -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon ic-inner">◎</div>
+        <div>
+          <div class="card-head-title">내부 홍보</div>
+          <div class="card-head-sub">알림톡 · 앱푸시 · 이벤트</div>
+        </div>
+      </div>
+      <div class="row-item">
+        <div class="row-top"><span class="tag tag-amber">카카오 알림톡</span><span class="date-label">주 1회 (토) · 3/25 오후 7시</span></div>
+        <div class="phase-block">
+          <div class="phase-row">
+            <div class="phase-dot dot-open"></div>
+            <div><div class="phase-label">대상 · 내용</div><div class="phase-text">노벨피아 플러스 유저<br>무료 코인 <span class="highlight-num num-green">7회</span> 지급 안내</div></div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-dot dot-amber"></div>
+            <div><div class="phase-label">랜딩</div><div class="landing-inline"><span class="ll">랜딩</span><span class="la">→</span><span class="ld">선물함</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="row-item">
+        <div class="row-top"><span class="tag tag-blue">앱푸시</span><span class="date-label">매일 · 3/25 오후 7시</span></div>
+        <div class="phase-block">
+          <div class="phase-row">
+            <div class="phase-dot dot-open"></div>
+            <div>
+              <div class="phase-label">3/25 당일 초안</div>
+              <div class="push-box">
+                <div class="push-key">제목</div><div class="push-title-val">'나랑 얘기할래?'</div>
+                <div class="push-key" style="margin-top:10px;">내용</div><div class="push-body-val">이제는 당신이 주인공. 노벨쳇 오픈!</div>
+              </div>
+            </div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-dot dot-after"></div>
+            <div><div class="phase-label">이후</div><div class="phase-text">캐릭터 선정 → 캐릭터별 홍보</div></div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-dot dot-amber"></div>
+            <div><div class="phase-label">랜딩</div><div class="landing-inline"><span class="ll">랜딩</span><span class="la">→</span><span class="ld">캐릭터 대화창 바로 연결</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="row-item">
+        <div class="row-top"><span class="tag tag-teal">이벤트 알림</span><span class="date-label">주 2~3회 · 3/25 오후 7시</span></div>
+        <div class="phase-block">
+          <div class="phase-row">
+            <div class="phase-dot dot-open"></div>
+            <div><div class="phase-label">플러스 유저</div><div class="phase-text">무료 채팅 <span class="highlight-num num-green">5회</span> 추가 제공</div></div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-dot dot-after"></div>
+            <div><div class="phase-label">개인정보 인증 유저</div><div class="phase-text">무료 채팅 <span class="highlight-num num-purple">2회</span> 지급</div></div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-dot dot-amber"></div>
+            <div><div class="phase-label">랜딩</div><div class="landing-inline"><span class="ll">랜딩</span><span class="la">→</span><span class="ld">노벨쳇 홈페이지</span></div></div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-dot dot-pink"></div>
+            <div><div class="phase-label">검토 중</div><div class="phase-text" style="color:#f0a8de;">성인 대상 — 성인 캐릭터 채팅 직접 연결 고려</div></div>
+          </div>
+        </div>
+        <div class="event-box">
+          노벨쳇 오픈! 그녀의 속마음이 궁금하지 않으세요?<br>
+          왕궁에서 살아남기 위해선 철혈 같은 결단이 필요하다. 후원자여, 너의 능력을 보여다오<br><br>
+          …하지만 그녀의 진짜 속마음은? 사실은 당신에게 안기고 싶어 하는, 서툴고 귀여운 소녀?!<br><br>
+          더 이상 독자가 아니다. 당신이 직접 주인공이 되는 순간.<br>
+          클리셰를 비틀고 당신만의 이야기를 만들어 가세요.<br>
+          소설을 읽으며 상상했던 모든 선택. 이제 당신의 '그녀'에게 직접 실현해보세요.<br><br>
+          오늘은.. 제게 무얼 시키실 건가요?<br>
+          <span class="event-cta">노벨쳇 바로 시작하기</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNS -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon ic-sns">◉</div>
+        <div>
+          <div class="card-head-title">SNS</div>
+          <div class="card-head-sub">5채널 동시 발행</div>
+        </div>
+      </div>
+      <div class="row-item">
+        <div class="channel-chips">
+          <span class="ch-chip">트위터</span><span class="ch-chip">페이스북</span><span class="ch-chip">인스타그램</span><span class="ch-chip">틱톡</span><span class="ch-chip">유튜브</span>
+        </div>
+        <div class="phase-block">
+          <div class="phase-row">
+            <div class="phase-dot dot-open"></div>
+            <div><div class="phase-label">오픈 당일 (3/25)</div><div class="phase-text">노벨쳇 서비스 자체 홍보<br>오픈 안내 · 서비스 소개 콘텐츠</div></div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-dot dot-amber"></div>
+            <div><div class="phase-label">당일 랜딩</div><div class="landing-inline"><span class="ll">랜딩</span><span class="la">→</span><span class="ld">노벨쳇 메인페이지</span></div></div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-dot dot-after"></div>
+            <div><div class="phase-label">이후 운영</div><div class="phase-text">캐릭터 선정 → 캐릭터별 홍보 콘텐츠 순차 발행</div></div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-dot dot-amber"></div>
+            <div><div class="phase-label">이후 랜딩</div><div class="landing-inline"><span class="ll">랜딩</span><span class="la">→</span><span class="ld">캐릭터 대화창</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
